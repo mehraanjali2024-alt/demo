@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arzorta Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f2742;
+      --blue: #2f6df6;
+      --sky: #eef5ff;
+      --sand: #f6ede2;
+      --gold: #d3a34b;
+      --text: #17304f;
+      --muted: #6d7c93;
+      --white: #ffffff;
+      --card-shadow: 0 20px 45px rgba(15, 39, 66, 0.12);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(47, 109, 246, 0.14), transparent 28%),
+        linear-gradient(180deg, #f9fbff 0%, #f4f8ff 45%, #fffaf4 100%);
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    header {
+      background: rgba(15, 39, 66, 0.92);
+      color: var(--white);
+      padding: 18px 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      font-family: "Playfair Display", serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.04em;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a,
+    .cart {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .cart {
+      padding: 10px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero {
+      padding: 72px 5vw 56px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(47, 109, 246, 0.12);
+      color: var(--blue);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1,
+    .section-title h2 {
+      font-family: "Playfair Display", serif;
+      margin: 0 0 18px;
+      line-height: 1.05;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5vw, 5.4rem);
+      color: var(--navy);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .primary-btn,
+    .secondary-btn,
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 13px 22px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .primary-btn,
+    button {
+      background: linear-gradient(135deg, var(--blue), #5d8df7);
+      color: var(--white);
+      box-shadow: 0 14px 28px rgba(47, 109, 246, 0.28);
+    }
+
+    .secondary-btn {
+      background: var(--white);
+      color: var(--navy);
+      border: 1px solid rgba(15, 39, 66, 0.12);
+    }
+
+    .primary-btn:hover,
+    .secondary-btn:hover,
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(110px, 1fr));
+      gap: 16px;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(15, 39, 66, 0.08);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--navy);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 520px;
+    }
+
+    .hero-main-image,
+    .hero-side-image {
+      position: absolute;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+    }
+
+    .hero-main-image {
+      inset: 0 80px 34px 0;
+    }
+
+    .hero-side-image {
+      width: 220px;
+      bottom: 0;
+      right: 0;
+      border: 8px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-main-image img,
+    .hero-side-image img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .floating-quote {
+      position: absolute;
+      top: 24px;
+      right: 14px;
+      background: rgba(255, 250, 244, 0.96);
+      border-radius: 24px;
+      padding: 18px;
+      width: 220px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .floating-quote p {
+      margin: 0 0 8px;
+      font-family: "Playfair Display", serif;
+      font-size: 1.18rem;
+      color: var(--navy);
+    }
+
+    .floating-quote span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .quote-banner {
+      margin: 0 5vw;
+      background: linear-gradient(135deg, rgba(211, 163, 75, 0.94), rgba(159, 104, 38, 0.95));
+      color: var(--white);
+      border-radius: 30px;
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      align-items: center;
+      box-shadow: var(--card-shadow);
+    }
+
+    .quote-mark {
+      font-family: "Playfair Display", serif;
+      font-size: 4rem;
+      line-height: 1;
+    }
+
+    .quote-banner p {
+      margin: 0;
+      font-size: 1.12rem;
+      line-height: 1.8;
+    }
+
+    .section {
+      padding: 62px 5vw 10px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2rem, 3vw, 3rem);
+      color: var(--navy);
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 540px;
+      line-height: 1.7;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(15, 39, 66, 0.08);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+    }
+
+    .card img {
+      height: 280px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(47, 109, 246, 0.1);
+      color: var(--blue);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      margin: 14px 0 8px;
+      font-size: 1.25rem;
+      color: var(--navy);
+    }
+
+    .card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .lookbook {
+      padding: 56px 5vw;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .look-card {
+      position: relative;
+      min-height: 360px;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+    }
+
+    .look-card img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .look-card span {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      background: rgba(15, 39, 66, 0.78);
+      color: var(--white);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .quotes-grid {
+      padding: 12px 5vw 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .quote-card {
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(15, 39, 66, 0.08);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .quote-card p {
+      margin: 0 0 12px;
+      font-family: "Playfair Display", serif;
+      font-size: 1.3rem;
+      line-height: 1.45;
+      color: var(--navy);
+    }
+
+    .quote-card span {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    footer {
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+      padding: 38px 20px;
+      margin-top: 44px;
+    }
+
+    footer h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    footer p {
+      margin: 8px 0;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .lookbook {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: 460px;
+      }
+
+      .hero-main-image {
+        inset: 0 50px 54px 0;
+      }
+    }
+
+    @media (max-width: 720px) {
+      header {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      .hero-stats,
+      .quote-banner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: 400px;
+      }
+
+      .hero-main-image {
+        inset: 40px 0 0 0;
+      }
+
+      .hero-side-image {
+        display: none;
+      }
+
+      .floating-quote {
+        top: 0;
+        right: 0;
+        width: min(230px, 72%);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Arzorta Fashion</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#men">Men</a>
+    <a href="#women">Women</a>
+    <a href="#quotes">Quotes</a>
+    <a href="#contact">Contact</a>
+    <div class="cart">Cart: <span id="cart-count">0</span></div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">Spring / Summer Edit</span>
+    <h1>Style that feels bold, soft, and unforgettable.</h1>
+    <p>Discover statement pieces, relaxed tailoring, and fresh seasonal color stories curated for everyday confidence. Arzorta blends street energy with premium fashion moods.</p>
+    <div class="hero-actions">
+      <a class="primary-btn" href="#women">Shop New Arrivals</a>
+      <a class="secondary-btn" href="#quotes">Read Style Quotes</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <strong>120+</strong>
+        <span>New arrivals this month</span>
+      </div>
+      <div class="stat">
+        <strong>4.9/5</strong>
+        <span>Average shopper rating</span>
+      </div>
+      <div class="stat">
+        <strong>24h</strong>
+        <span>Fast city delivery</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-main-image">
+      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80" alt="Fashion model in a modern beige outfit">
+    </div>
+    <div class="hero-side-image">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80" alt="Stylish shopper carrying fashion bags">
+    </div>
+    <div class="floating-quote">
+      <p>"Dress for the moment you want to create."</p>
+      <span>Arzorta styling note</span>
+    </div>
+  </div>
+</section>
+
+<section class="quote-banner">
+  <div class="quote-mark">"</div>
+  <p>Fashion should feel like a fresh conversation between comfort and confidence. That is the mood behind every Arzorta collection.</p>
+</section>
+
+<section id="men" class="section">
+  <div class="section-title">
+    <h2>Men Collection</h2>
+    <p>Sharp layers, clean silhouettes, and elevated essentials built for casual days, dinner plans, and every stylish moment in between.</p>
+  </div>
+  <div class="products">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80" alt="Men Shirt">
+      <div class="card-content">
+        <span class="tag">Best Seller</span>
+        <h3>Urban Linen Shirt</h3>
+        <p>Breathable texture with a clean tailored fit for polished everyday wear.</p>
+        <div class="price-row">
+          <span class="price">Rs. 1,899</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=700&q=80" alt="Men Jacket">
+      <div class="card-content">
+        <span class="tag">New Drop</span>
+        <h3>Midnight Street Jacket</h3>
+        <p>Soft structure, sleek finish, and enough edge to carry your evening look.</p>
+        <div class="price-row">
+          <span class="price">Rs. 2,699</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=700&q=80" alt="Men Trousers">
+      <div class="card-content">
+        <span class="tag">Editor Pick</span>
+        <h3>Signature Tapered Trousers</h3>
+        <p>Minimal, versatile, and designed to move from office hours to after-hours.</p>
+        <div class="price-row">
+          <span class="price">Rs. 1,499</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="women" class="section">
+  <div class="section-title">
+    <h2>Women Collection</h2>
+    <p>Soft drapes, effortless tailoring, and standout textures curated to make every outfit feel expressive and photo-ready.</p>
+  </div>
+  <div class="products">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80" alt="Women Dress">
+      <div class="card-content">
+        <span class="tag">Featured</span>
+        <h3>Sunlit Flow Dress</h3>
+        <p>A graceful silhouette with movement, softness, and a warm summer palette.</p>
+        <div class="price-row">
+          <span class="price">Rs. 2,299</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=80" alt="Women Top">
+      <div class="card-content">
+        <span class="tag">Popular</span>
+        <h3>Gallery Satin Top</h3>
+        <p>Light-catching fabric and an easy luxe feel that elevates denim or tailoring.</p>
+        <div class="price-row">
+          <span class="price">Rs. 1,699</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=700&q=80" alt="Women Blazer">
+      <div class="card-content">
+        <span class="tag">Limited</span>
+        <h3>Soft Power Blazer</h3>
+        <p>Confident tailoring with a relaxed attitude for modern day-to-night dressing.</p>
+        <div class="price-row">
+          <span class="price">Rs. 2,999</span>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-title">
+    <h2>Featured Looks</h2>
+    <p>A compact lookbook to make the homepage feel more editorial, visual, and inspiring.</p>
+  </div>
+</section>
+
+<section class="lookbook">
+  <div class="look-card">
+    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80" alt="Model in a cream outfit">
+    <span>Weekend Muse</span>
+  </div>
+  <div class="look-card">
+    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="Model in a stylish black outfit">
+    <span>City Layers</span>
+  </div>
+  <div class="look-card">
+    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80" alt="Fashion shopping scene">
+    <span>Street Story</span>
+  </div>
+</section>
+
+<section id="quotes" class="section">
+  <div class="section-title">
+    <h2>Style Quotes</h2>
+    <p>Short lines across the page give the brand more personality and make the homepage feel alive instead of purely transactional.</p>
+  </div>
+</section>
+
+<section class="quotes-grid">
+  <div class="quote-card">
+    <p>"Confidence is the first thing people notice. Your outfit should agree."</p>
+    <span>Arzorta editorial line</span>
+  </div>
+  <div class="quote-card">
+    <p>"Simple pieces become memorable when they are worn with intention."</p>
+    <span>Arzorta styling note</span>
+  </div>
+  <div class="quote-card">
+    <p>"Fashion is not just what you wear. It is the feeling you carry into the room."</p>
+    <span>Arzorta campaign quote</span>
+  </div>
+</section>
+
+<footer id="contact">
+  <h3>Contact Us</h3>
+  <p>Email: arzorta@example.com</p>
+  <p>Phone: +91 9876543210</p>
+  <p>Visit our flagship studio for fresh drops, personal styling, and weekend offers.</p>
+</footer>
+
+<script>
+  let count = 0;
+
+  function addToCart() {
+    count++;
+    document.getElementById("cart-count").innerText = count;
+  }
+</script>
+
+</body>
+</html>
